@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build release artifacts
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          ./gradlew clean build -PreleaseVersion="$VERSION"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          JAR_FILE="build/libs/TechnoPigCrown-${VERSION}.jar"
+          PACK_FILE="build/generated-resources/technopigcrown-pack.zip"
+          OPTIFINE_PACK_FILE="build/generated-resources/TechnoPigCrown-OptiFine-ETF.zip"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$JAR_FILE" "$PACK_FILE" "$OPTIFINE_PACK_FILE" --clobber
+          else
+            gh release create "$TAG" "$JAR_FILE" "$PACK_FILE" "$OPTIFINE_PACK_FILE" \
+              --title "TechnoPigCrown $TAG" \
+              --generate-notes
+          fi

@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "description": "TechnoPigCrown (OptiFine / ETF) - Technoblade Crown & Cape",
+    "pack_format": 15,
+    "supported_formats": [4, 99],
+    "min_format": 4,
+    "max_format": 99
+  }
+}

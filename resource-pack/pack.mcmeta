@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "description": "TechnoPigCrown - Technoblade Crown & Cape",
+    "pack_format": 63,
+    "supported_formats": [63, 99],
+    "min_format": 63,
+    "max_format": 99
+  }
+}

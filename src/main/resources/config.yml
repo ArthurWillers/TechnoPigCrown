@@ -1,0 +1,36 @@
+# TechnoPigCrown Configuration
+
+# Language: "auto" uses each player's Minecraft client locale (fallback: en).
+# Supported: auto, en, pt, es, fr, de, it, ru, zh, ja, ko
+language: "auto"
+
+# Target pig name (case-insensitive, color/formatting codes are ignored)
+target-name: "technoblade"
+
+# Show Technoblade's royal red cape when the pig has a saddle equipped
+cape-on-saddle: true
+
+# Automatic Server Resource Pack (no client mods required)
+resource-pack:
+  enabled: true
+  # If true, players must accept the resource pack to join
+  required: false
+  # Prompt shown on join (supports MiniMessage).
+  # Use "auto" for the built-in localized prompt matching each player's language.
+  prompt: "auto"
+
+  # Direct URL to host technopigcrown-pack.zip externally (GitHub Releases, CDN, MC-Packs, etc.).
+  # Leave empty ("") to use the built-in HTTP server.
+  external-url: ""
+
+  # If true, keeps plugins/TechnoPigCrown/technopigcrown-pack.zip untouched on startup.
+  use-custom-pack-file: false
+
+  # Embedded HTTP server (used when external-url is empty)
+  embedded-server:
+    enabled: true
+    bind-address: "0.0.0.0"
+    port: 8085
+    # "auto" uses the same host/IP each player connected to (works with localhost, LAN, and ZeroTier).
+    # Set a fixed IP or domain if needed.
+    public-host: "auto"

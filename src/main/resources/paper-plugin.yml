@@ -1,0 +1,11 @@
+name: TechnoPigCrown
+version: '${version}'
+main: com.technopigcrown.TechnoPigCrownPlugin
+bootstrapper: com.technopigcrown.TechnoPigCrownBootstrap
+api-version: '1.21.6'
+description: Gives pigs named technoblade Technoblade's crown and royal cape using a custom Pig.Variant and an automatic Server Resource Pack.
+author: ArthurWillers
+permissions:
+  technopigcrown.admin:
+    description: Allows reloading TechnoPigCrown configuration
+    default: op
